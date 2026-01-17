@@ -1,37 +1,88 @@
+"use client"
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import React from 'react'
 
 const NavigationBar = () => {
-    const links = <>
-        <Link href="/">Home</Link>
-        <Link href="/items">Items</Link>
-        <Link href="/about">About</Link>
-        <Link href="/services">Services</Link>
-    </>
+    const pathname = usePathname()
+
+    const links = [
+        { href: '/', label: 'Home' },
+        { href: '/items', label: 'Items' },
+        { href: '/about', label: 'About' },
+        { href: '/services', label: 'Services' },
+    ]
+
     return (
-        <div className="navbar shadow-sm">
+        <div className="navbar shadow-lg bg-blue-900 sticky top-0 z-50">
+            {/* Navbar Start */}
             <div className="navbar-start">
+                {/* Mobile Dropdown */}
                 <div className="dropdown">
-                    <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h8m-8 6h16" /> </svg>
+                    <div tabIndex={0} className="btn btn-ghost lg:hidden" aria-label="Menu">
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            className="h-5 w-5"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                        >
+                            <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth="2"
+                                d="M4 6h16M4 12h8m-8 6h16"
+                            />
+                        </svg>
                     </div>
+
                     <ul
                         tabIndex="-1"
-                        className="space-x-5 menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
-                        {links}
+                        className="menu menu-sm dropdown-content bg-base-100 rounded-box mt-3 w-52 p-2 shadow space-y-2"
+                    >
+                        {links.map((link) => (
+                            <li key={link.href}>
+                                <Link
+                                    href={link.href}
+                                    className={pathname === link.href ? 'text-yellow-400 font-semibold' : ''}
+                                >
+                                    {link.label}
+                                </Link>
+                            </li>
+                        ))}
                     </ul>
                 </div>
-                <a className="btn btn-ghost text-xl">daisyUI</a>
+
+                {/* Logo */}
+                <Link href="/" className="btn btn-ghost text-xl">
+                    NextCart
+                </Link>
             </div>
+
+            {/* Navbar Center (Desktop Menu) */}
             <div className="navbar-center hidden lg:flex">
-                <ul className="space-x-5 menu menu-horizontal px-1">
-                    {links}
+                <ul className="menu menu-horizontal px-1 space-x-5">
+                    {links.map((link) => (
+                        <li key={link.href}>
+                            <Link
+                                href={link.href}
+                                className={pathname === link.href ? 'text-yellow-400 font-semibold' : ''}
+                            >
+                                {link.label}
+                            </Link>
+                        </li>
+                    ))}
                 </ul>
             </div>
+
+            {/* Navbar End */}
             <div className="navbar-end">
-                <a className="btn">Button</a>
+                <Link href="/login" className="btn">
+                    Login
+                </Link>
             </div>
-        </div>)
+        </div>
+    )
 }
 
 export default NavigationBar

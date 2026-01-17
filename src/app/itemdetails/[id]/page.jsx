@@ -1,8 +1,8 @@
 import products from "../../data/Products.json"
 import Image from "next/image"
 
-const ProductDetails = ({ params }) => {
-    const product = products.find(p => p.id === parseInt(params.id))
+const ProductDetails = async ({ params }) => {
+    const product = await products.find(p => p.id === parseInt(params.id))
 
     if (!product) {
         return <div className="text-white text-center py-20">Product not found</div>
